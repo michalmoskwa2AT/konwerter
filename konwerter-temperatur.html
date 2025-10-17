@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Konwerter Temperatur</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            max-width: 400px;
+            margin: auto;
+        }
+        input, select, button {
+            margin-top: 10px;
+            width: 100%;
+            padding: 10px;
+        }
+        #wynik {
+            margin-top: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Konwerter Temperatur</h2>
+
+    <label for="temperatura">Podaj temperaturę:</label>
+    <input type="number" id="temperatura" >
+
+    <label for="jednostka">Z:</label>
+    <select id="jednostka">
+        <option value="C">Celsjusz</option>
+        <option value="F">Fahrenheit</option>
+    </select>
+
+    <button onclick="konwertuj()">Konwertuj</button>
+
+    <div id="wynik"></div>
+
+    <script>
+        function konwertuj() {
+            const temp = parseFloat(document.getElementById("temperatura").value);
+            const jednostka = document.getElementById("jednostka").value;
+            const wynikDiv = document.getElementById("wynik");
+
+            if (isNaN(temp)) {
+                wynikDiv.textContent = "Wprowadź poprawną liczbę.";
+                return;
+            }
+
+            let wynik;
+            if (jednostka === "C") {
+                wynik = (temp * 9/5) + 32;
+                wynikDiv.textContent = `${temp}°C to ${wynik.toFixed(2)}°F`;
+            } else {
+                wynik = (temp - 32) * 5/9;
+                wynikDiv.textContent = `${temp}°F to ${wynik.toFixed(2)}°C`;
+            }
+        }
+    </script>
+
+</body>
+</html>
